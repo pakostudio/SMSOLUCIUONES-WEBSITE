@@ -1,0 +1,14 @@
+node_modules
+.next
+.vercel
+out
+dist
+coverage
+.env
+.env.local
+.env.*.local
+!.env.example
+*.tsbuildinfo
+.DS_Store
+pnpm-debug.log*
+npm-debug.log*
