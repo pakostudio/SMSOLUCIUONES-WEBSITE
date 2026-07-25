@@ -10,7 +10,10 @@ if (!url || !serviceKey || !email || !password || password.length < 12) {
   process.exit(1);
 }
 
-const supabase = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+const supabase = createClient(url, serviceKey, {
+  auth: { autoRefreshToken: false, persistSession: false },
+  db: { schema: process.env.SUPABASE_DB_SCHEMA || "sm_soluciones" },
+});
 const { data, error } = await supabase.auth.admin.createUser({ email, password, email_confirm: true });
 if (error && !error.message.toLowerCase().includes("already")) throw error;
 

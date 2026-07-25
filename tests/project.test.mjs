@@ -21,11 +21,13 @@ test("el home contiene las áreas principales", async () => {
 
 test("la migración activa RLS y evita solapamientos", async () => {
   const sql = await read("supabase/migrations/202607250001_initial_schema.sql");
+  assert.match(sql, /create schema if not exists sm_soluciones/);
   assert.match(sql, /enable row level security/);
   assert.match(sql, /exclude using gist/);
   assert.match(sql, /create_appointment_atomic/);
   assert.match(sql, /check_rate_limit/);
   assert.match(sql, /integration_tokens/);
+  assert.doesNotMatch(sql, /(?:table|function|policy .* on|alter table) public\./);
 });
 
 test("los casos placeholder no pueden publicarse", async () => {

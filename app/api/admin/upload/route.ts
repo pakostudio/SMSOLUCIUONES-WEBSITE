@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { getAdmin } from "@/lib/admin-auth";
 import { createServiceClient } from "@/lib/supabase/server";
 
-const allowedBuckets = new Set(["team", "services", "cases", "insights"]);
+const allowedBuckets = new Set([
+  "sm-soluciones-team",
+  "sm-soluciones-services",
+  "sm-soluciones-cases",
+  "sm-soluciones-insights",
+]);
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
 export async function POST(request: Request) {

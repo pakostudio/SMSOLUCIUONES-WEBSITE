@@ -1,6 +1,6 @@
 begin;
 
-insert into public.team_members(name, slug, specialty, short_quote, sort_order, status)
+insert into sm_soluciones.team_members(name, slug, specialty, short_quote, sort_order, status)
 values
   ('Juan Bosco Sánchez-Mejorada Fernández', 'juan-bosco-sanchez-mejorada-fernandez', 'Dirección y estrategia', 'Experiencia ejecutiva al servicio de decisiones que sí se implementan.', 1, 'draft'),
   ('Rick Brimacomb', 'rick-brimacomb', 'Crecimiento e inversión', 'Perspectiva empresarial para convertir oportunidades en valor.', 2, 'draft'),
@@ -14,7 +14,7 @@ values
   ('Manuel Moreno Vargas', 'manuel-moreno-vargas', 'Operaciones y proyectos', 'Ejecución coordinada para llevar los planes al terreno.', 10, 'draft')
 on conflict (slug) do nothing;
 
-insert into public.services(title, slug, excerpt, sort_order, status)
+insert into sm_soluciones.services(title, slug, excerpt, sort_order, status)
 values
   ('Planeación estratégica', 'planeacion-estrategica', 'Decisiones claras, prioridades ejecutables y métricas que mueven el negocio.', 1, 'published'),
   ('Diseño de estructura y liderazgo', 'estructura-y-liderazgo', 'Organizaciones diseñadas para decidir mejor, alinear talento y crecer.', 2, 'published'),
@@ -31,7 +31,7 @@ values
   ('Operaciones y recursos humanos', 'operaciones-recursos-humanos', 'Sistemas de trabajo y equipos que convierten estrategia en resultados.', 13, 'published')
 on conflict (slug) do nothing;
 
-insert into public.industries(name, slug, sort_order, status)
+insert into sm_soluciones.industries(name, slug, sort_order, status)
 values
   ('Automotriz', 'automotriz', 1, 'published'),
   ('Industrial', 'industrial', 2, 'published'),
@@ -47,19 +47,19 @@ values
   ('Sector público', 'sector-publico', 12, 'published')
 on conflict (slug) do nothing;
 
-insert into public.meeting_types(id, name, description, duration_minutes, buffer_after_minutes, sort_order)
+insert into sm_soluciones.meeting_types(id, name, description, duration_minutes, buffer_after_minutes, sort_order)
 values
   ('11111111-1111-4111-8111-111111111111', 'Sesión estratégica', 'Conversación directiva para entender el reto y definir el siguiente paso.', 60, 15, 1),
   ('22222222-2222-4222-8222-222222222222', 'Exploración de proyecto', 'Revisión inicial de alcance, contexto y posibilidades de colaboración.', 30, 15, 2)
 on conflict (id) do nothing;
 
-insert into public.consultants(id, display_name, email, sort_order)
+insert into sm_soluciones.consultants(id, display_name, email, sort_order)
 values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Juan Bosco Sánchez-Mejorada', 'ventas@sm-soluciones.mx', 1),
   ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Pako Ayala', 'ventas@sm-soluciones.mx', 2)
 on conflict (id) do nothing;
 
-insert into public.availability_rules(consultant_id, weekday, starts_at_local, ends_at_local)
+insert into sm_soluciones.availability_rules(consultant_id, weekday, starts_at_local, ends_at_local)
 select consultant_id, weekday, '09:00'::time, '17:30'::time
 from (values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'::uuid),
@@ -68,7 +68,7 @@ from (values
 cross join generate_series(1, 5) weekdays(weekday)
 on conflict do nothing;
 
-insert into public.site_settings(key, value, is_public)
+insert into sm_soluciones.site_settings(key, value, is_public)
 values
   ('contact', '{"email":"ventas@sm-soluciones.mx","phone":"55 29 55 41 86"}', true),
   ('booking', '{"timezone":"America/Mexico_City","minimum_notice_minutes":15}', false)

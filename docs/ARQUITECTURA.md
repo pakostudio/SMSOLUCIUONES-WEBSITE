@@ -80,7 +80,7 @@ La experiencia se organiza en tres superficies:
 ## 3. Estructura de carpetas
 
 ```text
-sm-soluciones-premium/
+sm-soluciones/
 ├── app/
 │   ├── (marketing)/
 │   │   ├── page.tsx
@@ -127,7 +127,7 @@ sm-soluciones-premium/
 
 ## 4. Modelo de datos
 
-Todas las entidades usan `uuid`, marcas de tiempo, índices por estado/orden y RLS.
+Todas las entidades viven en el esquema aislado `sm_soluciones` y usan `uuid`, marcas de tiempo, índices por estado/orden y RLS. Esta separación permite compartir un proyecto Supabase sin tocar tablas existentes en `public` u otros espacios.
 
 | Tabla | Campos principales | Relaciones y reglas |
 | --- | --- | --- |

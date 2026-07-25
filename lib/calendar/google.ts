@@ -2,6 +2,8 @@ import "server-only";
 import { createDecipheriv } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+type AnySchemaSupabaseClient = SupabaseClient<any, any, any>;
+
 type GoogleConnection = {
   calendar_id: string;
   secret_ciphertext: string;
@@ -36,7 +38,7 @@ function decryptRefreshToken(connection: GoogleConnection) {
   ]).toString("utf8");
 }
 
-async function getConnection(supabase: SupabaseClient, consultantId: string) {
+async function getConnection(supabase: AnySchemaSupabaseClient, consultantId: string) {
   const { data, error } = await supabase
     .from("integration_tokens")
     .select("calendar_id, secret_ciphertext, secret_iv, secret_tag")
@@ -72,7 +74,7 @@ async function accessToken(connection: GoogleConnection) {
 }
 
 export async function getGoogleBusyRanges(
-  supabase: SupabaseClient,
+  supabase: AnySchemaSupabaseClient,
   consultantId: string,
   timeMin: string,
   timeMax: string,
@@ -96,7 +98,7 @@ export async function getGoogleBusyRanges(
   return body.calendars?.[connection.calendar_id]?.busy ?? [];
 }
 
-export async function createGoogleCalendarEvent(supabase: SupabaseClient, input: CalendarEventInput) {
+export async function createGoogleCalendarEvent(supabase: AnySchemaSupabaseClient, input: CalendarEventInput) {
   const connection = await getConnection(supabase, input.consultantId);
   const token = await accessToken(connection);
   const endpoint = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(connection.calendar_id)}/events`);
@@ -128,7 +130,7 @@ export async function createGoogleCalendarEvent(supabase: SupabaseClient, input:
 }
 
 export async function updateGoogleCalendarEvent(
-  supabase: SupabaseClient,
+  supabase: AnySchemaSupabaseClient,
   consultantId: string,
   eventId: string,
   startsAt: string,
@@ -151,7 +153,7 @@ export async function updateGoogleCalendarEvent(
 }
 
 export async function deleteGoogleCalendarEvent(
-  supabase: SupabaseClient,
+  supabase: AnySchemaSupabaseClient,
   consultantId: string,
   eventId: string,
 ) {

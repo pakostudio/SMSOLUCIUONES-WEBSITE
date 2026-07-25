@@ -1,6 +1,6 @@
 # SM Soluciones — sitio premium
 
-Sitio público, agenda y Content Studio de SM Soluciones. Construido con Next.js App Router, TypeScript, Tailwind CSS, GSAP + ScrollTrigger, Framer Motion, Lenis, Supabase, Google Calendar/Meet, Resend y Vercel.
+Sitio público, agenda y Content Studio de SM Soluciones. Construido con Next.js App Router, TypeScript, Tailwind CSS, GSAP + ScrollTrigger, Framer Motion, Lenis, Supabase, Google Calendar/Meet, Resend y Vercel. El proyecto de Vercel se llama exactamente `sm-soluciones`.
 
 La rama de trabajo es `develop`. `main` queda reservada para producción.
 
@@ -33,13 +33,14 @@ Visita `http://localhost:3000`. Sin variables de Supabase, el sitio público car
 
 ## Supabase
 
-1. Crea un proyecto en la región adecuada para México.
+1. Usa exclusivamente el proyecto Supabase `diqbmyqvuyollvlvjniz` y revisa primero que el esquema `sm_soluciones` no exista.
 2. Ejecuta `supabase/migrations/202607250001_initial_schema.sql` en SQL Editor o mediante Supabase CLI.
 3. Ejecuta `supabase/seed.sql`.
 4. Copia URL, anon key y service role key a `.env.local` y Vercel.
-5. Revisa los cuatro buckets públicos: `team`, `services`, `cases`, `insights`.
+5. Agrega `sm_soluciones` a **API Settings → Exposed schemas**, sin retirar ningún esquema existente.
+6. Revisa los cuatro buckets aislados: `sm-soluciones-team`, `sm-soluciones-services`, `sm-soluciones-cases`, `sm-soluciones-insights`.
 
-La migración activa RLS en todas las tablas, limita lecturas públicas a contenido publicado y prohíbe publicar casos placeholder.
+La migración trabaja exclusivamente dentro del esquema `sm_soluciones`, activa RLS en todas sus tablas, limita lecturas públicas a contenido publicado y prohíbe publicar casos placeholder. No modifica tablas preexistentes en `public` ni en otros esquemas.
 
 ### Primer administrador
 
