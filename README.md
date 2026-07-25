@@ -68,7 +68,7 @@ Los refresh tokens se cifran con AES-256-GCM antes de guardarse. La agenda consu
 
 ## Resend
 
-Verifica el dominio `sm-soluciones.mx`, configura `RESEND_API_KEY`, `RESEND_FROM_EMAIL` y `NOTIFICATION_EMAIL`. Vercel ejecuta `/api/cron/reminders` cada hora; `CRON_SECRET` protege el endpoint.
+Verifica el dominio `sm-soluciones.mx`, configura `RESEND_API_KEY`, `RESEND_FROM_EMAIL` y `NOTIFICATION_EMAIL`. En el plan Hobby, Vercel ejecuta `/api/cron/reminders` una vez al día a las 08:00 de Ciudad de México; `CRON_SECRET` protege el endpoint. Para recordatorios exactos de una hora, cambia el cron a ejecución horaria en Vercel Pro o usa un scheduler equivalente.
 
 ## Vercel
 
