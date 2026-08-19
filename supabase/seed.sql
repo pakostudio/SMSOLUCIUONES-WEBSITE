@@ -4,13 +4,12 @@ insert into sm_soluciones.team_members(name, slug, specialty, short_quote, sort_
 values
   ('Juan Bosco Sánchez-Mejorada Fernández', 'juan-bosco-sanchez-mejorada-fernandez', 'Dirección y estrategia', 'Experiencia ejecutiva al servicio de decisiones que sí se implementan.', 1, 'draft'),
   ('Rick Brimacomb', 'rick-brimacomb', 'Crecimiento e inversión', 'Perspectiva empresarial para convertir oportunidades en valor.', 2, 'draft'),
-  ('Rafael Salem Alfaro', 'rafael-salem-alfaro', 'Operaciones y liderazgo', 'Disciplina operativa para sostener transformaciones complejas.', 3, 'draft'),
   ('Jay Alan Cazes Gryj', 'jay-alan-cazes-gryj', 'Estrategia y expansión', 'Rutas claras para abrir mercados y escalar capacidades.', 4, 'draft'),
+  ('Abraham Cazes Gryj', 'abraham-cazes-gryj', 'Innovación y desarrollo organizacional', 'Más de 30 años liderando I+D global, equipos científicos multiculturales e innovaciones con impacto comercial y más de 11 patentes otorgadas en Estados Unidos y Europa.', 5, 'draft'),
   ('Julio Sánchez-Mejorada Fernández', 'julio-sanchez-mejorada-fernandez', 'Desarrollo de negocio', 'Alineación entre la visión, el mercado y la ejecución.', 5, 'draft'),
   ('Pilar Diego-Fernández A.', 'pilar-diego-fernandez-a', 'Organización y talento', 'Estructuras que permiten decidir, colaborar y crecer mejor.', 6, 'draft'),
   ('Pako Ayala', 'pako-ayala', 'Innovación y producto digital', 'Tecnología útil para hacer visible y accionable la estrategia.', 7, 'draft'),
   ('Alberto Chacra', 'alberto-chacra', 'Finanzas y gestión', 'Rigor financiero para tomar decisiones con perspectiva.', 8, 'draft'),
-  ('Mariol Arias', 'mariol-arias', 'Procesos y administración', 'Orden operativo que libera capacidad para crecer.', 9, 'draft'),
   ('Manuel Moreno Vargas', 'manuel-moreno-vargas', 'Operaciones y proyectos', 'Ejecución coordinada para llevar los planes al terreno.', 10, 'draft')
 on conflict (slug) do nothing;
 

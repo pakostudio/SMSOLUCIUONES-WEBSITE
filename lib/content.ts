@@ -64,13 +64,12 @@ export const transformationSteps = [
 export const team = [
   { name: "Juan Bosco Sánchez-Mejorada Fernández", specialty: "Dirección y estrategia", quote: "Experiencia ejecutiva al servicio de decisiones que sí se implementan." },
   { name: "Rick Brimacomb", specialty: "Crecimiento e inversión", quote: "Perspectiva empresarial para convertir oportunidades en valor." },
-  { name: "Rafael Salem Alfaro", specialty: "Operaciones y liderazgo", quote: "Disciplina operativa para sostener transformaciones complejas." },
   { name: "Jay Alan Cazes Gryj", specialty: "Estrategia y expansión", quote: "Rutas claras para abrir mercados y escalar capacidades." },
+  { name: "Abraham Cazes Gryj", specialty: "Innovación y desarrollo organizacional", quote: "Más de 30 años liderando I+D global, equipos científicos multiculturales e innovaciones con impacto comercial y más de 11 patentes otorgadas en Estados Unidos y Europa." },
   { name: "Julio Sánchez-Mejorada Fernández", specialty: "Desarrollo de negocio", quote: "Alineación entre la visión, el mercado y la ejecución." },
   { name: "Pilar Diego-Fernández A.", specialty: "Organización y talento", quote: "Estructuras que permiten decidir, colaborar y crecer mejor." },
   { name: "Pako Ayala", specialty: "Innovación y producto digital", quote: "Tecnología útil para hacer visible y accionable la estrategia." },
   { name: "Alberto Chacra", specialty: "Finanzas y gestión", quote: "Rigor financiero para tomar decisiones con perspectiva." },
-  { name: "Mariol Arias", specialty: "Procesos y administración", quote: "Orden operativo que libera capacidad para crecer." },
   { name: "Manuel Moreno Vargas", specialty: "Operaciones y proyectos", quote: "Ejecución coordinada para llevar los planes al terreno." },
 ];
 
